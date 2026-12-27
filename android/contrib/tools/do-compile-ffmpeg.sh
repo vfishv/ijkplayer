@@ -54,12 +54,13 @@ FF_DEP_LIBSOXR_LIB=
 
 FF_CFG_FLAGS=
 
-FF_EXTRA_CFLAGS=
+FF_EXTRA_CFLAGS="-ffunction-sections -fdata-sections"
 FF_EXTRA_LDFLAGS="-Wl,-z,max-page-size=16384"
 FF_EXTRA_LDFLAGS="$FF_EXTRA_LDFLAGS -Wl,-z,common-page-size=16384"
+FF_EXTRA_LDFLAGS="$FF_EXTRA_LDFLAGS -Wl,-Bsymbolic"
 FF_DEP_LIBS=
 
-FF_MODULE_DIRS="compat libavcodec libavfilter libavformat libavutil libswresample libswscale"
+FF_MODULE_DIRS="compat libavcodec libavformat libavutil libswresample libswscale"
 FF_ASSEMBLER_SUB_DIRS=
 
 
@@ -348,6 +349,7 @@ do
 done
 
 $CC -lm -lz -shared --sysroot=$FF_SYSROOT -Wl,--no-undefined -Wl,-z,noexecstack $FF_EXTRA_LDFLAGS \
+    -Wl,--gc-sections -Wl,--version-script=$FF_BUILD_ROOT/tools/libijkffmpeg.map \
     -Wl,-soname,libijkffmpeg.so \
     $FF_C_OBJ_FILES \
     $FF_ASM_OBJ_FILES \

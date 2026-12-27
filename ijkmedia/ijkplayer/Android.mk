@@ -80,6 +80,10 @@ LOCAL_STATIC_LIBRARIES := android-ndk-profiler ijksoundtouch
 
 LOCAL_LDFLAGS += "-Wl,-z,max-page-size=16384"
 LOCAL_LDFLAGS += "-Wl,-z,common-page-size=16384"
+LOCAL_CFLAGS += -fvisibility=hidden
+LOCAL_LDFLAGS += "-Wl,--gc-sections"
+LOCAL_LDFLAGS += "-Wl,-Bsymbolic"
+LOCAL_LDFLAGS += "-Wl,--version-script=$(LOCAL_PATH)/libijkplayer.map"
 
 LOCAL_MODULE := ijkplayer
 
